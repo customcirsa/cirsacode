@@ -33,7 +33,7 @@ The page follows the visitor's system theme (`color-scheme: light dark`): colors
 ## Components
 
 - **Download button** (`DownloadAction`): every platform is a 40px button with a 1px inset ring of `fg` at 15% that fills with `hover` on hover. The `detected` variant (from `data-platform`, which the head script built from `platformOf` in `src/platform.ts` writes before first paint) moves the visitor's platform first, fills it with `primary`, swaps its platform icon for `download` and prefixes "Download for".
-- **Lockup**: `src/images/logo-positive.png` on a light scheme and `logo-negative.png` on a dark scheme, the horizontal CIRSA logosymbol from the 2024 identity manual. The favicon is `port/assets/icon.png`, the gold apple on emerald.
+- **Lockup**: `src/images/logo-positive.png` on a light scheme and `logo-negative.png` on a dark scheme, the horizontal CIRSA logosymbol from the 2024 identity manual. The favicon is `port/assets/icon.png`, the gold apple on a transparent background.
 - **Icons**: Iconly Two-Tone paths drawn inline by `Icon` in `src/icon.tsx`, stroked in `currentColor` with the second tone at 40% opacity, so each part (the arrow, the leaf, the eyes) can animate on hover. The Rust mark in the headline is simple-icons' (CC0) in `--color-rust`, `RustMark` in the same file.
 - **Focus**: 2px `fg` outline, 3px offset (`:focus-visible` in `src/styles.css`).
 
