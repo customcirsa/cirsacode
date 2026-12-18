@@ -1,6 +1,6 @@
-{ "fill" : { "automatic-gradient" : "srgb:0.06700,0.10200,0.18000,1.00000" },
+{ "fill" : { "automatic-gradient" : "srgb:0.02353,0.30588,0.25882,1.00000" },
   "groups" : [ { "layers" : [
-    { "glass" : true, "name" : "orange", "image-name" : "orange.svg" },
-    { "glass" : true, "name" : "blue", "image-name" : "blue.svg" } ],
-    "shadow" : { "kind" : "neutral", "opacity" : 0.5 }, "translucency" : { "enabled" : true, "value" : 0.4 } } ],
+    { "glass" : false, "name" : "symbol", "image-name" : "symbol.svg" } ],
+    "shadow" : { "kind" : "neutral", "opacity" : 0.5 },
+    "translucency" : { "enabled" : false, "value" : 0 } } ],
   "supported-platforms" : { "squares" : "shared" } }

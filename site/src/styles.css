@@ -4,23 +4,23 @@
 @theme {
   --font-sans: "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  --color-page: light-dark(#f7f7f5, #0b1120);
-  --color-fg: light-dark(#111318, #f3f5f9);
-  --color-muted: light-dark(#6b7280, #8b95a8);
-  --color-subtle: light-dark(#8a90a0, #6b7488);
-  --color-hover: light-dark(#ecece8, #ffffff1a);
-  --color-primary: #f26b1d;
+  --color-page: light-dark(#f6f3ea, #101820);
+  --color-fg: light-dark(#101820, #f4f0e4);
+  --color-muted: light-dark(#58585a, #a39f94);
+  --color-subtle: light-dark(#6e6c68, #8a867c);
+  --color-hover: light-dark(#e8e4d6, #ffffff1a);
+  --color-primary: #064e42;
   --color-on-primary: #ffffff;
-  --color-line: light-dark(#0b11201a, #ffffff1c);
-  --color-link: light-dark(#c9500f, #ff8a45);
+  --color-line: light-dark(#1018201a, #ffffff1c);
+  --color-link: light-dark(#064e42, #fbc558);
   --color-panel: light-dark(#fafafadb, #242625db);
   --color-panel-fg: light-dark(#1d1d1f, #f5f5f7);
   --color-panel-muted: light-dark(#6e6e73, #a1a1a6);
   --color-panel-line: light-dark(#00000017, #ffffff1a);
   --color-bar: light-dark(#ffffff6b, #0a140e6b);
   --color-bar-fg: light-dark(#0d1f14, #f2f2f2);
-  --color-accent: #f26b1d;
-  --color-rust: light-dark(#b7410e, #e8743f);
+  --color-accent: #c69332;
+  --color-rust: light-dark(#8d6825, #f1bf32);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   /* Load: the wallpaper settles, the hero rises, then the window opens. */

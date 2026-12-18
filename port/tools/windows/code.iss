@@ -1,14 +1,14 @@
-; The user setup of Nordic Code, upstream's build/win32/code.iss with InstallTarget "user": {userpf}\<NameLong>,
+; The user setup of CIRSA Code, upstream's build/win32/code.iss with InstallTarget "user": {userpf}\<NameLong>,
 ; Start menu entry, Explorer "Open with" entries, App Paths and {app}\bin on the user PATH. Unsigned (port/notes.md
 ; milestone 24). Left out: file associations, the background update (inno_updater), the Windows 11 context menu
 ; package and the tunnel service. Built by port/tools/windows/user-setup:
 ;   iscc /DSourceDir=<package folder> /DOutputDir=<dir> /DArch=x64|arm64 /DVersion=<display version>
-;     /DRawVersion=<a.b.c.d> /DNameLong="Nordic Code" /DNameShort="Nordic Code" /DArtifactName=NordicCode /DApplicationName=rscode
+;     /DRawVersion=<a.b.c.d> /DNameLong="CIRSA Code" /DNameShort="CIRSA Code" /DArtifactName=CirsaCode /DApplicationName=rscode
 ;     /DRepoDir=<repo> /DUpstream=<VS Code tree> port\tools\windows\code.iss
 #if Arch == "arm64"
-  #define AppId "{{F8F0DCDE-7FF8-4EA7-ACCD-EC89BD74389B}"
+  #define AppId "{{A4C1E2B7-6D58-4F0A-9C3E-1B7D5A9E2F60}"
 #else
-  #define AppId "{{E0BD6F48-F8CA-41CD-B30A-442D302CE819}"
+  #define AppId "{{3E8B1C74-9A26-4D51-B7F0-6C2A8E4D1B93}"
 #endif
 #define RegValueName NameShort
 
@@ -17,9 +17,9 @@ AppId={#AppId}
 AppName={#NameLong}
 AppVerName={#NameLong} {#Version}
 AppPublisher={#NameLong}
-AppPublisherURL=https://github.com/FerranSuils/rscode
-AppSupportURL=https://github.com/FerranSuils/rscode/issues
-AppUpdatesURL=https://github.com/FerranSuils/rscode/releases
+AppPublisherURL=https://github.com/customcirsa/cirsacode
+AppSupportURL=https://github.com/customcirsa/cirsacode/issues
+AppUpdatesURL=https://github.com/customcirsa/cirsacode/releases
 DefaultGroupName={#NameLong}
 AllowNoIcons=yes
 OutputDir={#OutputDir}

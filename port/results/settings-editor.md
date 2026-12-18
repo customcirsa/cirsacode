@@ -12,7 +12,7 @@ Reference: 1.147.0 dev build on the Studio; port: release `rscode`. Both driven 
 | `object` (`files exclude`) | 90870 | 66587 |
 
 - The remaining differences are text rendering and the rows the port does not have: settings the reference's built-in extensions register before the window opens (Copilot, GitHub), and the descriptions those change.
-- `policy` (port only, `defaults write com.rokartur.rscode UpdateMode -string none`, search `update mode`, frame `/tmp/se-item1e/port-policy.png`): Update: Mode shows `none` with the briefcase "Managed by your organization" indicator and a read-only dropdown. ui-pair's `type` step lowercases text after `@`, so `@hasPolicy` is checked in-process instead.
+- `policy` (port only, `defaults write com.cirsa.cirsacode UpdateMode -string none`, search `update mode`, frame `/tmp/se-item1e/port-policy.png`): Update: Mode shows `none` with the briefcase "Managed by your organization" indicator and a read-only dropdown. ui-pair's `type` step lowercases text after `@`, so `@hasPolicy` is checked in-process instead.
 - Tabs use the modern UI override (`modernUI/browser/media/tabs.css` 1153: `padding: 2px 8px`, semibold), not the classic 7px/6.5px padding.
 
 Checks (Studio):
