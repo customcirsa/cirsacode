@@ -1,6 +1,6 @@
 name: macOS
 
-# Builds the app on macOS arm64, smoke-runs it, packages Nordic Code.app (port/tools/package-app) with its update zip
+# Builds the app on macOS arm64, smoke-runs it, packages CIRSA Code.app (port/tools/package-app) with its update zip
 # and feed entries, smoke-runs the package and uploads it. With the signing secrets below the app is signed with the
 # owner's Developer ID and notarized; without them it is signed ad hoc, and Gatekeeper asks before the first launch.
 # Run by hand; a pull request that changes this file or package-app runs it too. Publishing a release stays a manual
@@ -83,8 +83,8 @@ jobs:
             echo "::error::MACOS_CERTIFICATE holds no Developer ID Application identity"
             exit 1
           fi
-          xcrun notarytool store-credentials nordic-code-notary --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" --keychain "$keychain"
-          { echo "KEYCHAIN=$keychain"; echo "IDENTITY=$identity"; echo "NOTARY_PROFILE=nordic-code-notary"; echo "NOTARIZE=1"; } >> "$GITHUB_ENV"
+          xcrun notarytool store-credentials cirsa-code-notary --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" --keychain "$keychain"
+          { echo "KEYCHAIN=$keychain"; echo "IDENTITY=$identity"; echo "NOTARY_PROFILE=cirsa-code-notary"; echo "NOTARIZE=1"; } >> "$GITHUB_ENV"
       # Signed ad hoc, the app fails only package-app's last check, Gatekeeper's `spctl -a`; the upload below fails
       # when no package was written.
       - name: package
@@ -93,7 +93,7 @@ jobs:
           REFERENCE_INFO_PLIST: ${{ runner.temp }}/Info.plist
         run: VSCODE_GPUI_EXTENSIONS=$PWD/upstream/extensions bun port/tools/package-app || [[ -z $KEYCHAIN ]]
       - name: packaged smoke
-        run: APP="native/target/Nordic Code.app/Contents/MacOS/rscode" port/tools/linux/smoke
+        run: APP="native/target/CIRSA Code.app/Contents/MacOS/rscode" port/tools/linux/smoke
       - name: delete the signing keychain
         if: always()
         run: if [[ -n $KEYCHAIN ]]; then security delete-keychain "$KEYCHAIN"; fi
@@ -102,6 +102,6 @@ jobs:
         with:
           name: darwin-arm64
           path: |
-            native/target/NordicCode-*-darwin-arm64.zip
+            native/target/CirsaCode-*-darwin-arm64.zip
             native/target/darwin-arm64*.json
           if-no-files-found: error

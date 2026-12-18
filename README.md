@@ -2,14 +2,14 @@
   <img src="port/assets/icon.png" alt="" width="128" height="128">
 </p>
 
-<h1 align="center">Nordic Code</h1>
+<h1 align="center">CIRSA Code</h1>
 
 <p align="center">
-  Visual Studio Code, rebuilt in Rust. A Nordic Byte build of <a href="https://github.com/rokartur/rscode">RSCode</a>
+  Visual Studio Code, rebuilt in Rust. CIRSA's build of <a href="https://github.com/rokartur/rscode">RSCode</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/FerranSuils/rscode/releases/latest"><b>Download</b></a>
+  <a href="https://github.com/customcirsa/cirsacode/releases/latest"><b>Download</b></a>
   &nbsp;·&nbsp;
   <a href="#benchmark">Benchmark</a>
   &nbsp;·&nbsp;
@@ -20,7 +20,7 @@
   <a href="#build">Build</a>
 </p>
 
-![Nordic Code with the VS Code source open, dark theme](port/assets/screenshot.png)
+![CIRSA Code with the VS Code source open, dark theme](port/assets/screenshot.png)
 
 VS Code 1.150.0 rebuilt as a native app in Rust on [GPUI](https://www.gpui.rs). The workbench, editor and services are Rust; extensions run unchanged in VS Code's own extension host, on Bun. Same look, keyboard, mouse, settings and extension API, checked part by part against the upstream source. Not a fork: this repository holds the port only, and VS Code is a plain checkout of its release tag that the build reads and never edits.
 
@@ -32,7 +32,7 @@ Builds for macOS, Linux and Windows.
 
 Opening the VS Code 1.148.0 source (21,627 files) with warm caches, median of 5 runs:
 
-| | Nordic Code | VS Code 1.150.0 | Zed 1.32.0 |
+| | CIRSA Code | VS Code 1.150.0 | Zed 1.32.0 |
 |---|---|---|---|
 | Window with the folder | **0.83 s** | 1.10 s | 1.07 s |
 | Ready (CPU settled) | **1.9 s** | 12.6 s | 2.7 s |
@@ -43,7 +43,7 @@ Opening the VS Code 1.148.0 source (21,627 files) with warm caches, median of 5 
 | Idle CPU, 60 to 90 s after launch | **0.0 %** of a core | 0.3 % of a core | 0.4 % of a core |
 | Quit | **0.14 s** | 0.98 s | 0.35 s |
 
-Release builds of all three with default settings, the same built-in extensions in Nordic Code and VS Code, AI features off in VS Code and Zed (Nordic Code leaves them out), on a Mac Studio (M1 Max, 32 GB, macOS 27), Nordic Code from `main`, VS Code and Zed their newest releases on 2026-12-11. All are measured from outside the same way: [`port/tools/bench`](port/tools/bench) runs it, and [port/results/benchmark.md](port/results/benchmark.md) has the method, the raw samples and the command. The machine ran other jobs (1-minute load 9 to 24), so the times are slower than on a quiet machine, for all three alike.
+Release builds of all three with default settings, the same built-in extensions in CIRSA Code and VS Code, AI features off in VS Code and Zed (CIRSA Code leaves them out), on a Mac Studio (M1 Max, 32 GB, macOS 27), CIRSA Code from `main`, VS Code and Zed their newest releases on 2026-12-11. All are measured from outside the same way: [`port/tools/bench`](port/tools/bench) runs it, and [port/results/benchmark.md](port/results/benchmark.md) has the method, the raw samples and the command. The machine ran other jobs (1-minute load 9 to 24), so the times are slower than on a quiet machine, for all three alike.
 
 ## Coverage
 
@@ -130,12 +130,12 @@ Counted from the agent session logs, each call once; cost at OpenRouter list pri
 
 ## Download
 
-[Releases](https://github.com/FerranSuils/rscode/releases):
+[Releases](https://github.com/customcirsa/cirsacode/releases):
 
-- macOS: `darwin-arm64` for Apple silicon, `darwin-x64` for Intel. Signed, notarized, updates itself. Or install with [Homebrew](https://brew.sh): `brew install --cask rscode`.
+- macOS: `darwin-arm64` for Apple silicon, `darwin-x64` for Intel. Signed, notarized, updates itself.
 - Linux: `linux-x64` and `linux-arm64` archives (`.tar.gz`) and AppImages (`.AppImage`), glibc 2.39 or newer: Ubuntu 24.04, Debian 13, with WebKitGTK 4.1, GTK 3 and OpenSSL 3 installed (Ubuntu, Debian: `sudo apt install libwebkit2gtk-4.1-0 libgtk-3-0t64 libssl3t64`; Fedora: `sudo dnf install webkit2gtk4.1 gtk3 'libssl.so.3()(64bit)'`). A preview: webviews in X11 sessions only (WebKitGTK 4.1), no self-update, the rest in the "M23 Linux" rows of [port/ledger.md](port/ledger.md).
-- Windows: `win32-x64` and `win32-arm64` user setups (`NordicCodeUserSetup-<arch>-<version>.exe`) and zips. Unsigned, so SmartScreen warns on the first run. The user setup adds `rscode` to PATH and updates itself; the zip links to the download.
-- Nix: [flake.nix](flake.nix) packages the Linux archives and moves to each release once that release builds ([update-flake.yml](.github/workflows/update-flake.yml)). Run it with `nix run github:rokartur/rscode`, or install `packages.<system>.default` from a NixOS or Home Manager configuration.
+- Windows: `win32-x64` and `win32-arm64` user setups (`CirsaCodeUserSetup-<arch>-<version>.exe`) and zips. Unsigned, so SmartScreen warns on the first run. The user setup adds `rscode` to PATH and updates itself; the zip links to the download.
+- Nix: [flake.nix](flake.nix) packages the Linux archives and moves to each release once that release builds ([update-flake.yml](.github/workflows/update-flake.yml)). Run it with `nix run github:customcirsa/cirsacode`, or install `packages.<system>.default` from a NixOS or Home Manager configuration.
 
 ## Build
 
@@ -159,6 +159,3 @@ native/target/release/rscode
 [Apache-2.0](LICENSE.txt): the port by Artur Rok, derived from VS Code by Microsoft, whose MIT notice [NOTICE.txt](NOTICE.txt) keeps. Third-party notices: VS Code's `ThirdPartyNotices.txt` in `upstream/`, which the packaged app ships with the licenses of the packages it adds.
 
 <sub>Not affiliated with Microsoft. Visual Studio Code is a trademark of Microsoft.</sub>
-
-
-Unmerged paths: README.md, native/crates/app/src/workbench/scm_view/tests.rs. Read the resolving-merge-conflicts skill and follow it to the end.

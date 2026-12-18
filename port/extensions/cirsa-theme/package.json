@@ -1,0 +1,30 @@
+{
+	"name": "cirsa-theme",
+	"displayName": "CIRSA Themes",
+	"description": "The CIRSA color themes: corporate dark and emerald surfaces with the CIRSA gold accent, dark and light.",
+	"version": "1.0.0",
+	"publisher": "rscode",
+	"license": "MIT",
+	"engines": {
+		"vscode": "^1.148.0"
+	},
+	"categories": [
+		"Themes"
+	],
+	"contributes": {
+		"themes": [
+			{
+				"id": "CIRSA Dark",
+				"label": "CIRSA Dark",
+				"uiTheme": "vs-dark",
+				"path": "./themes/cirsa-dark-color-theme.json"
+			},
+			{
+				"id": "CIRSA Light",
+				"label": "CIRSA Light",
+				"uiTheme": "vs",
+				"path": "./themes/cirsa-light-color-theme.json"
+			}
+		]
+	}
+}

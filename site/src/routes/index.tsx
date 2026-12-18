@@ -1,12 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import mark from "../../../port/assets/icon.png";
+import logoDark from "../images/logo-negative.png";
+import logoLight from "../images/logo-positive.png";
 import { Desktop } from "../desktop";
 import { Icon, RustMark } from "../icon";
 
 export const Route = createFileRoute("/")({ component: Page });
 
-const repo = "https://github.com/FerranSuils/rscode";
+const repo = "https://github.com/customcirsa/cirsacode";
 const latest = `${repo}/releases/latest`;
 // Windows ships as a pre-release, which /releases/latest skips.
 // Each icon has its own move while the pointer is on its button.
@@ -47,13 +48,16 @@ function Page() {
   return (
     <div className="mx-auto w-full max-w-[1148px] px-5 pb-20 text-base/tight [--indent:0px] sm:px-6 sm:pb-28 sm:[--indent:42px]">
       <header className={`ml-(--indent) w-fit pt-8 sm:pt-10 ${rise}`}>
-        <img
-          src={mark}
-          alt=""
-          width="256"
-          height="256"
-          className="-ml-1.5 size-16 max-w-none transition-transform duration-500 ease-out-expo hover:scale-105 hover:-rotate-6"
-        />
+        <picture>
+          <source srcSet={logoDark} media="(prefers-color-scheme: dark)" />
+          <img
+            src={logoLight}
+            alt="CIRSA"
+            width="1680"
+            height="486"
+            className="h-10 w-auto max-w-none"
+          />
+        </picture>
       </header>
 
       <main>
@@ -90,7 +94,7 @@ function Page() {
 
         <section className="mt-[38px] ml-(--indent) max-w-[620px] space-y-[19px] tracking-[-0.012em]">
           <p>
-            Nordic Code is VS Code 1.150.0 as a native app in Rust on GPUI. The workbench, editor and
+            CIRSA Code is VS Code 1.150.0 as a native app in Rust on GPUI. The workbench, editor and
             services are Rust; extensions run unchanged in VS Code's own extension host, on Bun.
           </p>
           <p>
@@ -107,7 +111,7 @@ function Page() {
 
       <footer className="mt-[52px] ml-(--indent) text-[13px]/[1.35] tracking-[-0.01em] text-link">
         <nav className="flex flex-wrap gap-5">
-          <span>Nordic Code</span>
+          <span>CIRSA Code</span>
           {links.map(([name, href]) => (
             <a key={name} href={href} className="transition-colors duration-150 hover:text-fg">
               {name}

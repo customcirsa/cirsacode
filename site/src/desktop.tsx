@@ -11,7 +11,7 @@ const benchmark = [
   {
     name: "Ready (CPU settled)",
     rows: [
-      ["Nordic Code", 1.9, "1.9 s"],
+      ["CIRSA Code", 1.9, "1.9 s"],
       ["VS Code", 12.6, "12.6 s"],
       ["Zed", 2.7, "2.7 s"],
     ],
@@ -19,7 +19,7 @@ const benchmark = [
   {
     name: "Peak memory",
     rows: [
-      ["Nordic Code", 199, "199 MiB"],
+      ["CIRSA Code", 199, "199 MiB"],
       ["VS Code", 1153, "1153 MiB"],
       ["Zed", 326, "326 MiB"],
     ],
@@ -45,7 +45,7 @@ export function Desktop() {
         className="absolute inset-x-0 top-0 flex h-7 items-center justify-between bg-bar px-3 text-[13px] text-bar-fg backdrop-blur-xl backdrop-saturate-150"
       >
         <div className="flex gap-[17px]">
-          <b>Nordic Code</b>
+          <b>CIRSA Code</b>
           {["File", "Edit", "Selection", "View", "Go", "Run", "Terminal", "Window", "Help"].map(
             (menu) => (
               <span
@@ -64,7 +64,7 @@ export function Desktop() {
         <source srcSet={screenshotLight} media="(prefers-color-scheme: light)" />
         <img
           src={screenshot}
-          alt="Nordic Code with the VS Code source open"
+          alt="CIRSA Code with the VS Code source open"
           width="1600"
           height="1200"
           className="block w-full motion-safe:animate-window motion-reduce:animate-fade"
@@ -127,9 +127,9 @@ function Benchmark() {
               const seconds = `${share * barSeconds}s`;
               return (
                 <dd key={editor} className="flex items-center gap-2 text-xs/normal tabular-nums">
-                  <span className="w-16 flex-none">{editor}</span>
+                  <span className="w-24 flex-none whitespace-nowrap">{editor}</span>
                   <i
-                    className={`block h-1.5 origin-left rounded-[3px] ${editor === "Nordic Code" ? "bg-accent" : "bg-panel-muted/45"} ${run ? "motion-safe:animate-bar" : ""}`}
+                    className={`block h-1.5 origin-left rounded-[3px] ${editor === "CIRSA Code" ? "bg-accent" : "bg-panel-muted/45"} ${run ? "motion-safe:animate-bar" : ""}`}
                     style={{ width: share * 130, animationDuration: seconds }}
                   />
                   <b
@@ -146,7 +146,7 @@ function Benchmark() {
       </div>
       <p className="flex justify-between border-t-[0.5px] border-panel-line px-[15px] py-2 text-panel-muted">
         <a
-          href="https://github.com/FerranSuils/rscode#benchmark"
+          href="https://github.com/customcirsa/cirsacode#benchmark"
           className="transition-colors duration-150 hover:text-panel-fg"
         >
           How it was measured

@@ -33,7 +33,7 @@ jobs:
           version=${tag#v}
           gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets > "$RUNNER_TEMP/assets.json"
           digest() {
-            jq --raw-output --arg name "RSCode-$version-linux-$1.tar.gz" \
+            jq --raw-output --arg name "CirsaCode-$version-linux-$1.tar.gz" \
               '.assets[] | select(.name == $name) | .digest // empty' "$RUNNER_TEMP/assets.json"
           }
           arm64=$(digest arm64)

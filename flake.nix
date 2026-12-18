@@ -1,5 +1,5 @@
 {
-  description = "VS Code, rebuilt in Rust. No AI. No Account.";
+  description = "CIRSA Code. Visual Studio Code, rebuilt in Rust.";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -21,11 +21,11 @@
       packages = forAllSystems (
         pkgs: arch: hash: {
           default = pkgs.stdenv.mkDerivation {
-            pname = "rscode";
+            pname = "cirsacode";
             inherit (release) version;
 
             src = pkgs.fetchurl {
-              url = "https://github.com/rokartur/rscode/releases/download/v${release.version}/RSCode-${release.version}-linux-${arch}.tar.gz";
+              url = "https://github.com/customcirsa/cirsacode/releases/download/v${release.version}/CirsaCode-${release.version}-linux-${arch}.tar.gz";
               inherit hash;
             };
 
@@ -67,8 +67,8 @@
               mkdir --parents $out/bin $out/lib
               cp --recursive . $out/lib/rscode
               ln --symbolic $out/lib/rscode/bin/rscode $out/bin/rscode
-              install -D --mode=644 com.rokartur.rscode.desktop --target-directory=$out/share/applications
-              install -D --mode=644 rscode.png --target-directory=$out/share/icons/hicolor/512x512/apps
+              install -D --mode=644 com.cirsa.cirsacode.desktop --target-directory=$out/share/applications
+              install -D --mode=644 cirsacode.png --target-directory=$out/share/icons/hicolor/512x512/apps
               runHook postInstall
             '';
 
@@ -77,8 +77,8 @@
             '';
 
             meta = {
-              description = "VS Code, rebuilt in Rust";
-              homepage = "https://github.com/rokartur/rscode";
+              description = "CIRSA Code. Visual Studio Code, rebuilt in Rust";
+              homepage = "https://github.com/customcirsa/cirsacode";
               license = pkgs.lib.licenses.asl20;
               mainProgram = "rscode";
               platforms = builtins.attrNames archs;
